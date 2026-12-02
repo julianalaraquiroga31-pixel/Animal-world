@@ -28,3 +28,13 @@ Código MIT (archivo LICENSE). Materiales originales de demostración CC BY 4.0 
 
 ## Navegación (versión 2)
 Menú con Inicio, propuesta 5W+H (seis vistas individuales), Recursos, Practicar, Aportar, Gestión y Documentación. Cada vista tiene un enlace directo mediante el fragmento de URL; funciona el historial del navegador.
+
+## Versión 3 — actualización del sitio publicado
+- Catálogo: diez recursos iniciales (tres PDF, tres tarjetas HTML, tres videos MP4 originales con voz sintética y un juego de memoria).
+- Juegos y actividades: tarjetas, memoria y reto de seis preguntas.
+- Material de consulta: 24 entradas bilingües, búsqueda local y pronunciación si el navegador admite síntesis de voz.
+- Banco: 30 preguntas, filtros, calificación, respuestas y versión imprimible.
+
+Para probar: detener el servidor anterior, abrir esta carpeta y ejecutar `py app.py`. Entrar a http://localhost:8000. Para actualizar Render, subir los archivos de esta versión al mismo repositorio GitHub, conservando la estructura y sin subir `data`, `__pycache__` ni secretos. Confirmar cambios en main; Render actualizará si Auto-Deploy está habilitado; si no, usar Manual Deploy > Deploy latest commit. No hace falta crear otro servicio. Mantener ADMIN_TOKEN en Render. La migración incorpora los recursos nuevos sin borrar aportes existentes si la base de datos persiste. La instancia gratuita puede perder datos nuevos en reinicios; utilizar almacenamiento persistente para uso institucional.
+
+Videos originales: texto bilingüe y voz sintética; no requieren YouTube. Los materiales originales se ofrecen bajo CC BY 4.0. La biblioteca busca únicamente contenidos locales, no Internet.
