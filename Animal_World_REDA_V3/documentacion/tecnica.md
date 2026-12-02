@@ -1,0 +1,7 @@
+# Documentación técnica
+Arquitectura: navegador → API WSGI Python → SQLite. Los archivos educativos se sirven desde el proyecto y el catálogo de inicio se importa una sola vez. API: GET /api/resources (publicados); POST /api/submit (pendientes); GET /api/admin/pending y POST /api/admin/{id}/approve o /reject (token Bearer); GET /api/health (salud). El servidor valida campos, tamaños, categorías, licencias y enlaces HTTPS; los textos se muestran con textContent para evitar inyección HTML. No se descargan URLs aportadas en el servidor. No hay registro de estudiantes ni seguimiento individual.
+
+Para una puesta institucional: almacenamiento persistente y copias verificadas, autenticación individual docente, limitación de solicitudes y protección antispam, revisión de privacidad, prueba de accesibilidad con usuarios, revisión de enlaces y mantenimiento. Los materiales deben contar con autorización real. El sistema es un piloto funcional, no una infraestructura institucional auditada. El servidor local de la biblioteca estándar es para desarrollo; el despliegue usa Gunicorn.
+
+## V3
+`static/learning.js` contiene biblioteca local, banco y enlaces a juegos. `recursos.json` incorpora videos y memoria. `seed_v3` agrega recursos por URL sin duplicar los anteriores; no elimina aportes. Los videos MP4 contienen texto bilingüe y narración sintética. Las pruebas del servidor cubren catálogo, rutas y moderación; la interacción visual debe revisarse en navegador.
